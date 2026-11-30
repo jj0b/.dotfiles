@@ -1,0 +1,12 @@
+---
+description: Include a User-facing section when a repository's pull request template requires one
+alwaysApply: true
+---
+
+# Pull requests
+
+When you open a pull request, include every section the repository's pull request template and AGENTS.md require.
+
+If those require a `## User-facing` section, include it in the body even when another rule shows an example body that does not have it. Write one or two sentences a person using the product would understand, or `None` for internal work.
+
+Anthos UI and API pull requests require it. `None` is the right text for refactors, migrations, CI, tests, and API changes that only support a screen landing in another pull request.
