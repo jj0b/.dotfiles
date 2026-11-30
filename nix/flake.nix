@@ -11,9 +11,9 @@
     nix-darwin.url = "github:LnL7/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
-    # nix-homebrew's default brew (5.1.7) cannot load current homebrew-core
-    # formulae (`post_install_steps`, patch `file`). Keep brew current with the tap.
-    nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/7.0.9";
+    # nix-homebrew's default brew (7.0.11) cannot load current homebrew-core
+    # formulae. `manifest_sha256` landed in 7.0.14. Keep brew current with the tap.
+    nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/7.0.16";
     nix-homebrew.inputs.brew-src.flake = false;
     homebrew-core = {
       url = "github:homebrew/homebrew-core";
