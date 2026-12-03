@@ -62,6 +62,10 @@
       pkgs.pulumi
       pkgs.pulumiPackages.pulumi-python
       pkgs.awscli2
+      # Terminal Claude Code (`claude`). Unfree; allowUnfree is already set
+      # on both platforms. The package disables the background updater, so a
+      # new version arrives with `nix flake update ./nix` and `dr`.
+      pkgs.claude-code
     ];
 
     # Homebrew formulae with nixpkgs builds. macOS keeps installing these
