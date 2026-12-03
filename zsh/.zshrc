@@ -109,3 +109,10 @@ export BAT_THEME="Nord"
 
 # Vite+ bin (https://viteplus.dev)
 . "/Users/jason/.config/vite-plus/env"
+
+# Rex prepends its CLI directory, then nix-darwin's /etc/zshenv replaces PATH.
+# Vite+ prepends its own bin, so this stays last. A nested login shell already
+# has the directory first, and prepending again would duplicate it.
+if [[ -n "$REX_BIN_DIR" && "$PATH" != "$REX_BIN_DIR":* ]]; then
+  export PATH="$REX_BIN_DIR:$PATH"
+fi
