@@ -162,52 +162,30 @@ Prefix is **`gs`** (see `:h MiniSurround`).
 - resume last picker: `<leader>sR`
 - help: `<leader>sh`
 
-## tmux
+## Rex
 
-Config: `tmux/.config/tmux/tmux.conf` (stows to `~/.config/tmux/tmux.conf`).
-
-### prefix
-
-**`<prefix>` = Ctrl+Space** (not the default `C-b`).
+Rex for Mac defaults; `rex/.config/rex/init.lua` adds nothing yet. When unsure, open the **command palette** (`⇧⌘P`): it lists every action with its shortcut.
 
 ### panes
 
-- split with **new pane below** (tmux `split-window -v`): `<prefix> "`
-- split with **new pane to the right** (tmux `split-window -h`): `<prefix> %`
-- both splits open in the **current pane’s working directory**
-- move focus (**no prefix**, [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) — tmux passes keys through when a pane is Neovim): `C-h`, `C-j`, `C-k`, `C-l`
-- zoom / unzoom current pane (tmux default): `<prefix> z`
-- close pane (**confirm**): `<prefix> x`
-- kill **all other** panes (**confirm**): `<prefix> e`
-- exit shell in pane (usual): `C-d`
+- split right / down: `⌘D` / `⇧⌘D` (opens in the current pane’s directory)
+- split best fit: `⌘↩`
+- move focus: `⌥⌘ ←↑↓→`; previous / next pane: `⌘[` / `⌘]`
+- from Neovim: `C-h`, `C-j`, `C-k`, `C-l` move between splits, then on to the neighboring Rex pane (`lua/config/keymaps.lua`)
+- zoom / unzoom: `⇧⌘↩`
+- float pane: `⌥⌘↩`
+- close pane: `⌘W`
 
-### other bindings from your config
+### tabs & sessions
 
-- reload config: `<prefix> r`
-- **macOS** `open` on pane’s cwd: `<prefix> o`
-- **lazygit** in a popup (`80%` size): `<prefix> g`
+- new tab: `⌘T`
+- previous / next tab: `⇧⌘[` / `⇧⌘]` (or `⌃⇧⇥` / `⌃⇥`)
+- switch session: `⌘K`
 
-### copy mode (vi)
+### copy mode
 
-- enter copy mode: `<prefix> [`
-- then: `v` start selection, `C-v` rectangle, `y` yank and exit
+- enter copy mode: `⇧⌘C`
 
-### windows & sessions (mostly tmux defaults)
+### CLI
 
-Windows start at index **1** (`base-index 1`); `renumber-windows` is on.
-
-- new window: `<prefix> c`
-- previous / next: `<prefix> p` / `<prefix> n`
-- go to window: `<prefix> <number>`
-- rename: `<prefix> ,`
-- close: `<prefix> &`
-
-Sessions:
-
-- list: `tmux ls`
-- attach: `tmux attach -t <name-or-number>`
-- detach: `<prefix> d`
-- new named: `tmux new -s <name>`
-- rename: `tmux rename-session -t <old> <new>`
-- kill session: `<prefix> :kill-session` (command mode) or `tmux kill-session -t <name>`
-- kill server: `tmux kill-server`
+- `rex ls`, `rex new`, `rex focus left`, `rex keymap`, `rex config reload`

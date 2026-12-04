@@ -34,7 +34,6 @@
     # Tools that exist in nixpkgs on both macOS and Linux.
     commonPackages = pkgs: [
       pkgs.neovim
-      pkgs.tmux
       pkgs.stow
       pkgs.lsd
       pkgs.bat
@@ -50,8 +49,6 @@
       pkgs.rustc
       pkgs.cargo
       pkgs.rust-analyzer
-      pkgs.tmuxPlugins.sensible
-      pkgs.tmuxPlugins.yank
       pkgs.gnupg
       pkgs.doppler
       pkgs.supabase-cli

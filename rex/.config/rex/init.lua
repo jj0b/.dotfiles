@@ -1,0 +1,2 @@
+-- Rex configuration. Keybindings, actions, and hosts go here.
+-- The server reads this file. Reload with: rex config reload
