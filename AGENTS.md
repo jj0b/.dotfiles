@@ -32,6 +32,10 @@ Top-level packages are `claude`, `cursor`, `git`, `lsd`, `nvim`, `rex`, and `zsh
 
 `cursor` holds `~/.cursor/skills` and `~/.cursor/rules`, the user's personal Cursor skills and rules. `install.sh` creates `~/.cursor` first so stow links those two directories and not the whole directory. Do not add other `~/.cursor` contents: the rest is Cursor-managed state, extensions, caches, or credentials such as `mcp.json`. Leave `skills-cursor` alone; Cursor ships it.
 
+`cursor` also holds Cursor's editor `settings.json` and `keybindings.json` at `.config/Cursor/User/`, which is where Cursor reads them on Linux. `install.sh` creates `~/.config/Cursor/User` first so stow links those two files and not `~/.config/Cursor`, Cursor's whole state directory on Linux. On macOS Cursor reads `~/Library/Application Support/Cursor/User`, so `install.sh` links the same two files there. That is the only platform branch in `install.sh`. Keep other Cursor `User/` contents out of the repo: `globalStorage`, `History`, and `workspaceStorage` are state.
+
+`cursor-extensions.txt` at the repo root lists installed Cursor extensions. It is not stowed. Refresh it with `cursor --list-extensions > cursor-extensions.txt`.
+
 `claude` holds `~/.claude/settings.json` and `~/.claude/CLAUDE.md`, the user's Claude Code settings and global instructions. `install.sh` creates `~/.claude` first so stow links those two files and not the whole directory. Do not add other `~/.claude` contents: the rest is history, sessions, projects, caches, plugins, and tool-installed skills. The status line in `settings.json` needs `jq`, which the flake installs.
 
 Those stowed files are the same on macOS and Linux. Put platform-specific system setup in the flake. These existing bits are macOS-only and should stay guarded or untouched unless asked: `zsh/.zshrc` defines `dr`, and `git/.gitconfig` points the credential helper at a macOS path.

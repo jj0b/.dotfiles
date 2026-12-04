@@ -93,7 +93,7 @@ alias dr-rollback='sudo darwin-rebuild switch --rollback'
 eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
 
-export BAT_THEME="Nord"
+export BAT_THEME="Catppuccin Frappe"
 
 
 # Vite+ bin (https://viteplus.dev)
