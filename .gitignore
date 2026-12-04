@@ -2,5 +2,8 @@
 result
 result-*
 
+# Neovim log
+.nvimlog
+
 # macOS system files
 .DS_Store

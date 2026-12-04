@@ -1,9 +1,15 @@
-# stow
+#!/usr/bin/env bash
+set -euo pipefail
+
+# stow links into the parent of the current directory, so run from the repo.
+cd "$(dirname "$0")"
+
 echo "Stowing directories..."
-# ~/.cursor must be a real directory so stow links only ~/.cursor/skills
-mkdir -p ~/.cursor
+# ~/.cursor and ~/.claude must be real directories so stow links only the
+# files this repo tracks, not the tool-managed state beside them.
+mkdir -p ~/.cursor ~/.claude
+stow claude
 stow cursor
-stow ghostty
 stow git
 stow lsd
 stow nvim

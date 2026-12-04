@@ -5,16 +5,8 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-# Detect CPU architecture
-ARCH=$(uname -m)
-
-if [[ "$ARCH" == "arm64" ]]; then
-  # Apple Silicon (M1, M2, etc.)
-  export HOMEBREW_PREFIX="/opt/homebrew"
-else
-  # Intel Macs
-  export HOMEBREW_PREFIX="/usr/local"
-fi
+# Homebrew on Apple Silicon. Linux has no Homebrew, so the check below skips it.
+export HOMEBREW_PREFIX="/opt/homebrew"
 
 # Initialize Homebrew if installed. `brew shellenv` always prepends its bin
 # directory, and Cursor starts a second login shell with the environment
@@ -67,10 +59,9 @@ bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward
 
 # History
-HISTSIZE=5000
+HISTSIZE=50000
 HISTFILE=~/.zsh_history
 SAVEHIST=$HISTSIZE
-HISTDUP=erase
 setopt appendhistory
 setopt sharehistory
 setopt hist_ignore_space
@@ -93,8 +84,6 @@ alias cat='bat'
 alias dot='cd ~/.dotfiles'
 alias cs='vim ~/.dotfiles/cheatsheet.md'
 alias tg='templ generate'
-alias dcu 'docker compose up --build'
-alias dcd 'docker compose down'
 # nix-darwin: system activation must run as root (sudo).
 alias dr='sudo darwin-rebuild switch --flake ~/.dotfiles/nix#zen'
 alias dr-update='nix flake update --flake ~/.dotfiles/nix && sudo darwin-rebuild switch --flake ~/.dotfiles/nix#zen'
@@ -108,7 +97,7 @@ export BAT_THEME="Nord"
 
 
 # Vite+ bin (https://viteplus.dev)
-. "/Users/jason/.config/vite-plus/env"
+[[ -f "$HOME/.config/vite-plus/env" ]] && . "$HOME/.config/vite-plus/env"
 
 # Rex prepends its CLI directory, then nix-darwin's /etc/zshenv replaces PATH.
 # Vite+ prepends its own bin, so this stays last. A nested login shell already

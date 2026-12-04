@@ -59,6 +59,9 @@
       pkgs.pulumi
       pkgs.pulumiPackages.pulumi-python
       pkgs.awscli2
+      # The Claude Code status line (claude/.claude/settings.json) uses jq.
+      # macOS ships /usr/bin/jq; Linux may not.
+      pkgs.jq
       # Terminal Claude Code (`claude`). Unfree; allowUnfree is already set
       # on both platforms. The package disables the background updater, so a
       # new version arrives with `nix flake update ./nix` and `dr`.
@@ -114,7 +117,6 @@
           "gh"
           "pnpm"
           "stripe-cli"
-          "supabase"
           # Vite+ (`vp`, `vpr`, `vpx`). nixpkgs has no package yet (`pkgs.vp` is an
           # unrelated image viewer; the vite-plus PR is still open), so this comes
           # from the locked homebrew-core tap. `vp upgrade` defers to Homebrew.
