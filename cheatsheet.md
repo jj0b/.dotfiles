@@ -4,7 +4,7 @@
 
 ### general
 
-check if a key is mapped: :verb map <key>
+check if a key is mapped: `:verb map <key>`
 repeat command: .
 center cursor: zz
 view default keymaps: :h key-notation
@@ -19,14 +19,14 @@ skip blocks: {,}
 loop commands with numbers
 move forward by words: w
 move backward by words: b
-move to line: :<num>
+move to line: `:<num>`
 beginning of line: 0
 end of line: $
 beginning word: ^
 move forward by word, ignore punctuation: W
 move back by word, ignore punctuation: B
-go to (before) character in line: t+<char>
-go to (on) character in line: f+<char>
+go to (before) character in line: `t<char>`
+go to (on) character in line: `f<char>`
 go between block parenthesis: %
 go to next instance of word: \*
 go to next instance of character under cursor: ;
@@ -45,11 +45,11 @@ append to end of line: A
 delete line: dd (also copies to buffer)
 delete character under cursor: x
 delete to end of line: D
-delete characters: d+<command>
+delete characters: `d<command>`
 
 ### modify
 
-change characters: c+<command>
+change characters: `c<command>`
 change case of letter: ~
 undo/redo: u
 redo: C-r
@@ -60,24 +60,24 @@ copy to + buffer: "+yy
 paste from + buffer: "+p
 visual line mode: V
 visual block mode: C-v
-select word and change multiple instances: \*cgn<foo>Esc then . to change other instances
+select word and change multiple instances: `*cgn<foo><Esc>` then `.` to change other instances
 
 ### edit multiple lines
 
 1. go into visual line mode with V
 2. use hjkl to select lines
 3. insert with S-i
-4. <esc> to change all lines
+4. `<Esc>` to change all lines
 
 ### search
 
-search for pattern: /<pattern><Esc>
+search for pattern: `/<pattern><Esc>`
 next occurrence of pattern: n
 previous occurrence of pattern: N
 next and highlight: gn
 previous and highlight: gN
-change selected word then go to next: cgn<Esc>
-delete selected word then go to next dgn<Esc>
+change selected word then go to next: `cgn<Esc>`
+delete selected word then go to next `dgn<Esc>`
 remove highlighting: :noh
 clear search: C-l
 
@@ -89,19 +89,19 @@ clear search: C-l
 :bp - switch to previous buffer in the buffer list
 :bf - switch to first buffer in the buffer list
 :bl - switch to last buffer in the buffer list
-:b foo<Tab> - switch by buffer name with tab-completion
+`:b foo<Tab>` - switch by buffer name with tab-completion
 :b# - switch to the alternate file
 
 #### window
 
-<Ctrl-W>+v - Opens a new vertical split
-<Ctrl-W>+s - Opens a new horizontal split
-<Ctrl-W>+c - Closes a window
-<Ctrl-W>+o - Makes current window the only one on screen and closes other windows
-<Ctrl-W>+h/j/k/l - Moves the cursor to left/bottom/top/right
+`<C-w>v` - Opens a new vertical split
+`<C-w>s` - Opens a new horizontal split
+`<C-w>c` - Closes a window
+`<C-w>o` - Makes current window the only one on screen and closes other windows
+`<C-w>h/j/k/l` - Moves the cursor to left/bottom/top/right
 
-:vsplit <filename> - Split window vertically
-:split <filename> - Split window horizontally
+`:vsplit <filename>` - Split window vertically
+`:split <filename>` - Split window horizontally
 :new [filename] - Create new window
 
 #### tabs

@@ -41,34 +41,34 @@ Homebrew stays on the locked taps because `homebrew.onActivation.autoUpdate = fa
 
 1. Review current state:
 
-```bash
-cd ~/.dotfiles
-git status
-```
+   ```bash
+   cd ~/.dotfiles
+   git status
+   ```
 
 2. Update flake inputs only when you want:
 
-```bash
-nix flake update ./nix
-```
+   ```bash
+   nix flake update ./nix
+   ```
 
 3. Review lockfile changes:
 
-```bash
-git diff -- nix/flake.lock
-```
+   ```bash
+   git diff -- nix/flake.lock
+   ```
 
 4. Apply the updated system:
 
-```bash
-darwin-rebuild switch --flake ~/.dotfiles/nix#zen
-```
+   ```bash
+   darwin-rebuild switch --flake ~/.dotfiles/nix#zen
+   ```
 
 5. If anything looks wrong, roll back:
 
-```bash
-darwin-rebuild switch --rollback
-```
+   ```bash
+   darwin-rebuild switch --rollback
+   ```
 
 Tip: avoid running `brew update`/`brew upgrade` manually unless you intentionally want to drift from your locked state.
 

@@ -1,0 +1,3 @@
+# Base markdownlint config for Neovim (see lua/plugins/markdownlint.lua).
+# Prose is one line per paragraph and soft-wrapped, so skip line length.
+MD013: false
