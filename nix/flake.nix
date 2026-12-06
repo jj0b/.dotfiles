@@ -127,6 +127,7 @@
           "qlmarkdown"
           "git-credential-manager"
           "ngrok"
+          "tailscale-app"
         ];
 
         onActivation.cleanup = "zap";
