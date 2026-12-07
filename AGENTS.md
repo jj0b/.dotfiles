@@ -36,7 +36,7 @@ Top-level packages are `claude`, `cursor`, `git`, `lsd`, `nvim`, `rex`, and `zsh
 
 `cursor-extensions.txt` at the repo root lists installed Cursor extensions. It is not stowed. Refresh it with `cursor --list-extensions > cursor-extensions.txt`.
 
-`claude` holds `~/.claude/settings.json` and `~/.claude/CLAUDE.md`, the user's Claude Code settings and global instructions. `install.sh` creates `~/.claude` first so stow links those two files and not the whole directory. Do not add other `~/.claude` contents: the rest is history, sessions, projects, caches, plugins, and tool-installed skills. The status line in `settings.json` needs `jq`, which the flake installs.
+`claude` holds `~/.claude/settings.json`, `~/.claude/CLAUDE.md`, and the user's personal skills in `~/.claude/skills/`: their Claude Code settings, global instructions, and skills. `install.sh` creates `~/.claude/skills` first so stow links those two files and each personal skill, not either directory. Claude Code is the user's main agent and they are moving off Cursor, so a skill used by both lives here, with a relative symlink to it in `cursor/.cursor/skills/`. Do not add other `~/.claude` contents: the rest is history, sessions, projects, caches, plugins, and tool-installed skills. The status line in `settings.json` needs `jq`, which the flake installs.
 
 Those stowed files are the same on macOS and Linux. Put platform-specific system setup in the flake. These existing bits are macOS-only and should stay guarded or untouched unless asked: `zsh/.zshrc` defines `dr`, and `git/.gitconfig` points the credential helper at a macOS path.
 

@@ -8,7 +8,7 @@ echo "Stowing directories..."
 # These must be real directories so stow links only the files this repo
 # tracks, not the tool-managed state beside them. ~/.config/Cursor is
 # Cursor's whole state directory on Linux.
-mkdir -p ~/.cursor ~/.claude ~/.config/Cursor/User
+mkdir -p ~/.cursor ~/.claude/skills ~/.config/Cursor/User
 # -R restows: it also removes links to files deleted from the repo.
 stow -R claude cursor git lsd nvim rex zsh
 
