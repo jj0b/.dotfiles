@@ -17,5 +17,13 @@
     "command": "input=$(cat); printf '\\033[36m%s\\033[0m' \"$(echo \"$input\" | jq -r '.model.display_name')\""
   },
   "tui": "fullscreen",
-  "theme": "auto"
+  "theme": "auto",
+  "model": "sonnet",
+  "effortLevel": "medium",
+  "advisorModel": "opus",
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
 }
