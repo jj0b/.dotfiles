@@ -45,8 +45,6 @@ Use the current checkout or open workspace path when it is that repo. Work only 
 
 **ui.** Follow `AGENTS.md`. Run every command in the Testing section of `.github/pull_request_template.md`, including e2e, using those commands as written. The template is the source of truth for the commands. E2E uses the API on Postgres via `make run-e2e` in anthos-api-v1, then `npm run dev` in anthos-ui-v1, then `npm test` in `anthos-ui-v1/e2e/`. Do not use `make run` for that API. `make run-e2e` and `npm run dev` do not exit, so run each in the background (or in its own Rex pane), wait until it is serving, and stop the ones you started when e2e finishes.
 
-Components use **semantic** tokens (`bg-card`, `bg-primary`, `text-foreground`, `border-border`), not foundation `--c-*`, and not Tailwind gray utilities. If nothing fits, add a foundation token then a semantic token in `index.css` (and the `@theme inline` mapping if a Tailwind class is needed), then use the class. Do not leave a one-off hex in JSX.
-
 **infra.** Follow `AGENTS.md`. This repo has no test suite. Do not run `pulumi up`. Do not claim a stack was applied.
 
 **amsl.** Follow `AGENTS.md`. Before changing compiler or worker code, read the amsl-development skill it points at. Run `make worker-unit`. When the pull request changes `src/`, also run `make test` and `make coverage` before pushing. If `worker-unit` is cancelled rather than failed, re-run it once before hunting for a cause.
